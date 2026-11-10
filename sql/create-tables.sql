@@ -1,4 +1,19 @@
 
+/*
+ * TransitDB - Database Schema
+ *
+ * Creates the eight relational tables used to store Winnipeg Transit
+ * GTFS data on the University of Manitoba SQL Server (uranium).
+ *
+ * Defines the attributes, data types, primary keys, foreign keys,
+ * and integrity constraints for each table. Tables are created in
+ * dependency order to satisfy foreign key relationships.
+ *
+ * Author: Baher Alabbar
+ * Date: November 9, 2026
+ */
+
+
 CREATE TABLE alabbarb.Shape (
     shape_id INT,
 

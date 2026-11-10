@@ -15,7 +15,7 @@ public class SQLServerDemo {
     public static void main(String[] args) {
 
         Properties prop = new Properties();
-        String fileName = "auth.cfg";
+        String fileName = "config/auth.cfg";
         try {
             FileInputStream configFile = new FileInputStream(fileName);
             prop.load(configFile);

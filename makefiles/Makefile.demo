@@ -1,0 +1,15 @@
+
+JDBC = lib/mssql-jdbc-11.2.0.jre11.jar
+
+.PHONY: build run clean
+
+build: SQLServerDemo.class
+
+SQLServerDemo.class: SQLServerDemo.java
+	javac -cp ".:$(JDBC)" SQLServerDemo.java
+
+run: build
+	java -cp ".:$(JDBC)" SQLServerDemo
+
+clean:
+	rm -f SQLServerDemo.class
