@@ -1,0 +1,10 @@
+/resources
+/data 
+
+# macos 
+.DS_Store
+
+# authentication
+auth.cfg
+
+*.class
