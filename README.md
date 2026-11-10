@@ -1,6 +1,7 @@
 TODO
 
 
+
 # TransitDB
 COMP 3380 Project
 
@@ -34,3 +35,17 @@ https://mobilitydatabase.org/feeds/gtfs/mdb-717
 
 https://patorjk.com/software/taag/#p=display&f=Tmplr&t=Hello&x=none&v=0&h=0&w=80&we=false
 ascii art source
+
+
+Plot two routes against each other, this could help the analyst understand the complexity of a route compared to another, in terms of the overall length and amount of turns. (Print each route in different color)
+
+
+TODO for me:
+- Finish overall UI structure (and menu selections, make a place for SAGAR THO...)
+- Implement some sections from Logic
+- Ensure you have proper input handling mechanism...
+- Refine the readme on how to use the project
+- Make a document for sagar explaining how to start and what they have to do exactly...
+- HAND IT TO SAGAR....
+- Work on Assignment, then think of any additional queries you might suggest to adeeb. (IMPORTANT TODO...)
+
