@@ -11,11 +11,38 @@ public class ConsoleUI {
     private static final String YELLOW = "\u001B[33m";
 
 
+    // Welcome screen
+    public static void printWelcomeScreen() {
+        System.out.println("\n" + CYAN + """
+            ______________________________________________
+            /                                              \\
+            /            UNIVERSITY OF MANITOBA              \\
+            |  ______  ______  ______  ______        ______   |
+            | |      ||      ||      ||      |      |      |  |
+            | |      ||      ||      ||      |      |      |  |____
+            | |______||______||______||______|      |______|  |    \\___
+            |                                           |  ||  |        \\
+            |                 TRANSIT DB                |  ||  |         |
+            |  ======================================== |  ||  |         |
+            |___________________________________________|__||__|_________|
+                /---\\                                          /---\\
+                |  O  |                                        |  O  |
+                \\___/                                          \\___/
+
+                """ + RESET);
+
+        System.out.println("Welcome to TransitDB!");
+        System.out.println("Explore Winnipeg's public transit network through interactive queries.");
+        System.out.println();
+    }
+
     // Main menu
     public static void printMainMenu() {
         System.out.println(CYAN + """
-                ==========================
-                       TRANSIT DB
+               ┏┳┓       •   ┳┓┳┓
+                ┃ ┏┓┏┓┏┓┏┓╋  ┃┃┣┫
+                ┻ ┛ ┗┻┛┗┛┗┗  ┻┛┻┛
+
                 ==========================
 
                 1. Daily Route Activity
