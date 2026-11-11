@@ -27,7 +27,9 @@ public class Main {
         while(isRunning) {
             ConsoleUI.clearScreen();
             ConsoleUI.printMainMenu();
-            int choice = getIntInput(scnr, "Enter your choice:", 0, 12);
+            
+            // make sure the start and end are compatible with any added queries number.
+            int choice = getIntInput(scnr, "Enter your choice:", 0, 11);
             ConsoleUI.clearScreen();
 
             switch (choice) {
