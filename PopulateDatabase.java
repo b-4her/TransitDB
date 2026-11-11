@@ -74,7 +74,7 @@ public class PopulateDatabase {
 
     // Connect to DB:
 
-    private static Connection connect() throws Exception {
+    public static Connection connect() throws Exception {
         Properties prop = new Properties();
         String fileName = AUTH_DIR + "auth.cfg";
         try {

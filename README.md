@@ -49,3 +49,9 @@ TODO for me:
 - HAND IT TO SAGAR....
 - Work on Assignment, then think of any additional queries you might suggest to adeeb. (IMPORTANT TODO...)
 
+
+
+
+(ADD A NOTE: please for the best fucnitonality enlarge your terminal to fit the whole screen!!!!)
+
+shortly 
