@@ -56,13 +56,18 @@ public class ConsoleLogic {
      * https://en.wikipedia.org/wiki/Equirectangular_projection
      */
     public String[][] compareRoutes(ArrayList<String> routes, int choice1, int choice2) {
-        final int HEIGHT = 30;
-        final int WIDTH = 65;
+        final int HEIGHT = 27;
+        final int WIDTH = 67;
 
         final String CYAN = "\u001B[36m";
         final String YELLOW = "\u001B[33m";
         final String GREEN = "\u001B[32m";
         final String RESET = "\u001B[0m";
+
+        // Correct the width since terminal characters are more tall than wide.
+        // ie: The symbol we use to represent a point (█) is not a perfect square.
+        final String POINT_SYMBOL = "█";
+        final double WIDTH_CORRECTION = 2.0;  
 
         // Get the selected route IDs (zero-based indices).
         String[] selectedRoutes = {routes.get(choice1),
@@ -153,7 +158,7 @@ public class ConsoleLogic {
             double midLat = (minLat + maxLat) / 2.0;
             double cosLat = Math.cos(Math.toRadians(midLat));
 
-            double lonRange = (maxLon - minLon) * cosLat;
+            double lonRange = (maxLon - minLon) * cosLat * WIDTH_CORRECTION;
             double latRange = maxLat - minLat;
 
             double scale = Math.min(
@@ -165,14 +170,18 @@ public class ConsoleLogic {
             double offstY = (HEIGHT - 1 - latRange * scale) / 2.0;
 
             for (int i = 0; i < 2; i++) {
-                String colour = (i == 0) ? CYAN : YELLOW;
-                String square = colour + "█" + RESET;
-                String overlap = GREEN + "█" + RESET;
+                String colour = YELLOW;
+                if (i == 0) {
+                    colour = CYAN;
+                } 
+
+                String square = colour + POINT_SYMBOL + RESET;
+                String overlap = GREEN + POINT_SYMBOL + RESET;
 
                 for (double[] point : coordinates.get(i)) {
                     // normalize:
                     int x = (int) Math.round((point[1] - minLon) 
-                        * cosLat * scale + offstX);
+                        * cosLat * WIDTH_CORRECTION * scale + offstX);
 
                     int y = (int) Math.round((maxLat - point[0]) 
                         * scale + offstY);
