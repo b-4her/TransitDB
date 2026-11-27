@@ -105,7 +105,7 @@ public class ConsoleUI {
                 4. Ghost Stops
                 5. Fare Display
                 6. Busy Stops
-                7. Additional Query (TODO)
+                7. Compare Routes (Chart)
 
                 DATA EXPLORATION
 

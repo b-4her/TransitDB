@@ -9,6 +9,7 @@
  * Date: November 10, 2026
  */
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
@@ -38,8 +39,6 @@ public class Main {
                     ConsoleUI.printGoodbyeMessage();
                     break;
 
-
-
                 // Analytical Queries:
 
                 case 1: // Daily Route Activity
@@ -67,14 +66,70 @@ public class Main {
                     // TODO
                     break;
 
-                case 7: // Additional Query 
-                    ConsoleUI.printSuccess("Loading 'Additional Query' (TODO)...\n");
-                    // --- UPDATE IT TO INCLUDE ANY NEW QUERIES 
-                    // TODO
+                case 7: // Compare Routes (Chart)
+                    ConsoleUI.printSuccess("Loading 'Compare Routes' (Chart)...\n\n");
+
+                    // colours needed for printing the map in a pretty way.
+                    final String CYAN = "\u001B[36m";
+                    final String YELLOW = "\u001B[33m";
+                    final String GREEN = "\u001B[32m";
+                    final String RESET = "\u001B[0m";
+
+                    ArrayList<String> routes = logic.getUniqueRoutes();
+                    if (routes.isEmpty()) {
+                        ConsoleUI.printError("There are no available routes in the data base!\n");
+                    } else {
+                        ConsoleUI.printPrompt("AVAILABLE ROUTES");
+                        ConsoleUI.printPrompt("-----------------------\n\n");
+
+                        // print available routes in a pretty way
+                        for (int i = 0; i < routes.size(); ++i) {
+                            System.err.print(
+                                String.format(
+                                "%-23s", i+1 + 
+                                ". " + CYAN + routes.get(i) + RESET));
+
+                            if ((i+1) % 4 == 0) {
+                                System.out.println();
+                            }
+                        }
+                        
+                        System.out.println();
+                        int choice1 = getIntInput(scnr, 
+                            "Enter your choice for the first route:"
+                            , 1, routes.size()+1) - 1;
+                        
+                        int choice2 = getIntInput(scnr, 
+                            "Enter your choice for the second route:"
+                            , 1, routes.size()+1) - 1;
+
+                        ConsoleUI.printPrompt("\n======== ROUTE COMPARISON: ========\n\n");
+
+                        String[][] map = logic.compareRoutes(routes, choice1, choice2);
+
+                        if (map == null) {
+                            ConsoleUI.printError("""
+                                                 Something went wrong! At least one of the 
+                                                 routes doesn't have any coordiantes.\n
+                                                 """);
+                        } else {
+                            // print map info:
+                            System.out.print(CYAN + "█ Route " + routes.get(choice1) + RESET);
+                            System.out.print(YELLOW + "  █ Route " + routes.get(choice2) + RESET);
+                            System.out.print(GREEN + "  █ Overlap " + routes.get(choice2) + RESET);
+                            System.out.println("\n");
+
+                            // print map:
+                            for (int i = 0; i < map.length; ++i) {
+                                for (int j = 0; j < map[i].length; ++j) {
+                                    System.out.print(map[i][j]);
+                                }
+                                System.out.println(); // break rows
+                            }
+                        }
+                    }
                     break;
     
-
-                
                 // Data Exploration:
 
                 case 8: // Browse Tables
