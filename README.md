@@ -1,6 +1,6 @@
 # TransitDB
 
-**COMP 3380 — Databases Concepts and Usage**  
+**COMP 3380 — Database Concepts and Usage**  
 University of Manitoba | Fall 2026
 
 ## 1. Project Overview
@@ -13,9 +13,9 @@ TransitDB allows users to explore and analyze Winnipeg's public transit network 
 
 **Technologies Used:**
 - Java
-- Microsoft SQL Server 
-- JDBC (for Database connectivity)
-- Make (for Compilation and execution)
+- Microsoft SQL Server
+- JDBC (for database connectivity)
+- Make (for compilation and execution)
 
 ## 2. How to Run and Use TransitDB
 
@@ -23,8 +23,8 @@ The database has already been created and populated on the university server. Fo
 
 ### Prerequisites
 
-- A compatible Java Development Kit.
-- (Make) installed.
+- A compatible Java Development Kit (JDK).
+- Make installed.
 - Access to the University of Manitoba network.
 - The provided JDBC driver and authentication configuration.
 
@@ -48,7 +48,7 @@ make run
 
 This command automatically compiles the required Java files when necessary and launches the application.
 
-**Note:** You can also use `make clean` to Remove compiled `.class` files
+**Note:** You can also use `make clean` to remove compiled `.class` files.
 
 ### Using the Application
 
@@ -63,7 +63,7 @@ This command automatically compiles the required Java files when necessary and l
 
 [TODO: Add a short list of the final menu options and their descriptions after all queries are implemented.]
 
-**Note:** The database management options (the last 2 options in the menu) for clearing and repopulating records modify the database. Use them only when necessary.
+**Note:** The database management options (the last two options in the menu) for clearing and repopulating records modify the database. Use them only when necessary.
 
 ## 3. How to Reproduce the Project
 
@@ -71,23 +71,19 @@ This section explains how to recreate the database tables, populate them with th
 
 ### 3.1 Creating the Database Tables
 
-The project uses the university-hosted Microsoft SQL Server database `cs3380`.
-
-The project tables were created under **Baher Alabbar's university database schema (`alabbarb`)**. This is the schema used throughout the application's SQL queries.
-
 The SQL statements required to create the tables and their relationships are provided in:
 
 `sql/create-tables.sql`
 
 **Instructions:**
 
-1. Connect to the University of Manitoba network using Ivanti VPN if working remotely.
-2. Connect to `uranium.cs.umanitoba.ca` using a Microsoft SQL Server-compatible client, such as the MSSQL extension for VS Code.
-3. Authenticate using the uranium credentials provided in `config/auth.cfg`. **Do not change the credentials or schema configuration.**
+1. Connect to the university network as described in Section 2.
+2. Open a Microsoft SQL Server-compatible client, such as the MSSQL extension for VS Code.
+3. Connect to the server using the database connection details and credentials provided in Section 2.
 4. Select the `cs3380` database.
 5. Open and execute `sql/create-tables.sql`.
 
-The script creates the eight relational tables used by TransitDB, including their primary-key and foreign-key constraints.
+The script creates the eight relational tables used by TransitDB under the `alabbarb` schema, including their primary-key and foreign-key constraints.
 
 **Important:** The tables have already been created and populated on uranium. Run the creation script only when setting up the project tables from scratch. Executing it again when the tables already exist is unnecessary and may produce errors.
 
@@ -97,15 +93,13 @@ The database population code is implemented in:
 
 `PopulateDatabase.java`
 
-The program reads the provided Winnipeg Transit data files from the `data/` directory and inserts the records into the appropriate SQL Server tables.
+The program reads the provided Winnipeg Transit data files from the `data/` directory and inserts the records into the appropriate SQL Server tables using JDBC and database transactions.
 
 From the root project directory, execute:
 
 ```bash
 make -f makefiles/Makefile.populate run
 ```
-
-The population program uses JDBC and database transactions to insert the data.
 
 **Important Notes:**
 - All required database tables must exist before population.
@@ -135,21 +129,15 @@ These are the expected record counts for the dataset provided with this project.
 You can also populate the database through the application itself:
 
 1. Run `make run` to launch TransitDB.
-2. Navigate to the **Repopulate Database** option in the main menu.
+2. Select the **Repopulate Database** option in the main menu.
 
 This option reuses the functionality implemented in `PopulateDatabase.java`.
 
-The initial population command is the preferred approach when reproducing the project from scratch, as it was originally created for this purpose.
+The initial population command is the preferred approach when reproducing the project from scratch.
 
 ### 3.3 Running the Application
 
-After successfully creating and populating the database tables, launch TransitDB using:
-
-```bash
-make run
-```
-
-The application connects to the university SQL Server using the credentials specified in `config/auth.cfg`.
+After successfully creating and populating the database tables, follow the instructions in Section 2 to launch TransitDB.
 
 Use the **Database Status** option to verify the number of records in each table and confirm that the database is populated.
 
@@ -178,15 +166,12 @@ TransitDB is organized into separate components for user interaction, applicatio
 
 ### Application Architecture
 
-The application follows a simple three-component structure:
+TransitDB separates user interaction, presentation, and database logic into three main components:
 
-- **Main.java** receives and validates user input, manages menu navigation, and invokes the appropriate operations.
-- **ConsoleUI.java** provides reusable methods for displaying menus, messages, ASCII art, and coloured terminal output.
-- **ConsoleLogic.java** communicates with the SQL Server database through JDBC, executes analytical queries, and processes their results.
+- `Main.java` → `ConsoleUI.java` (Presentation)
+- `Main.java` → `ConsoleLogic.java` → SQL Server (Database Operations)
 
-Database population is handled by `PopulateDatabase.java`, which can be executed independently.
-
-Some functionality from `PopulateDatabase.java` is also reused within `ConsoleLogic.java` to avoid duplicating code, particularly for database repopulation.
+Database population is handled independently by `PopulateDatabase.java`. Its functionality is also reused within `ConsoleLogic.java` for database repopulation, avoiding code duplication.
 
 This separation keeps the application organized and makes its components easier to maintain.
 
@@ -208,7 +193,13 @@ The terminal interface includes ASCII art and text banners created or adapted us
 - **TAAG — Text to ASCII Art Generator:** https://patorjk.com/software/taag/
 - **ASCII Art Archive:** https://www.asciiart.eu/
 
-### Project Contributors
+### Geographic Visualization References
+
+The transit route comparison feature uses a simplified equirectangular projection with cosine correction, uniform scaling, and centering to preserve geographical proportions when plotting routes on a 2D console map.
+
+- **Equirectangular Projection — Wikipedia:** https://en.wikipedia.org/wiki/Equirectangular_projection (Reference for the mathematical equations used in the projection implementation.)
+
+## 6. Project Contributors
 
 - Sheikh Adeeb
 - Arqam Adiyan
