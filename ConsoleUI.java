@@ -5,13 +5,15 @@
  * including the welcome screen, main menu, and status messages.
  * Uses ANSI escape codes to display coloured terminal output.
  *
- * Author: Baher Alabbar
- * Date: November 10, 2026
+ * Author: Baher Alabbar & Sagar Sagar
+ * Date: November 30, 2026
  * 
  * ASCII Art for text generated using:
  * https://patorjk.com/software/taag/#p=display&f=Tmplr&t=Hello&x=none&v=0&h=0&w=80&we=false
  * https://www.asciiart.eu/
  */
+
+import java.util.List;
 
 public class ConsoleUI {
     // ANSI colours
@@ -28,26 +30,43 @@ public class ConsoleUI {
         // or any other design patterns can make things unnecessarily complex.
     }
 
-
     // Messages
 
-    // Input prompts
+    /**
+     * Displays an input prompt in cyan without moving to a new line.
+     *
+     * @param message the prompt to display
+     */
     public static void printPrompt(String message) {
         System.out.print(CYAN + message + RESET + " ");
     }
 
+    /**
+     * Displays a success message in green.
+     *
+     * @param message the message to display
+     */
     public static void printSuccess(String message) {
         System.out.println(GREEN + message + RESET);
     }
 
+    /**
+     * Displays an error message in red.
+     *
+     * @param message the error message to display
+     */
     public static void printError(String message) {
         System.out.println(RED + message + RESET);
     }
 
+    /**
+     * Displays a warning message in yellow.
+     *
+     * @param message the warning message to display
+     */
     public static void printWarning(String message) {
         System.out.println(YELLOW + message + RESET);
     }
-
 
     // Clear the terminal screen
     public static void clearScreen() {
@@ -56,29 +75,27 @@ public class ConsoleUI {
         System.out.println("\n\n");
     }
 
-    
     // Pages:
 
     // Welcome screen
     public static void printWelcomeScreen() {
         System.out.println("\n" + CYAN + """
-            ______________________________________________
-            /                                              \\
-            /            UNIVERSITY OF MANITOBA              \\
-            |  ______  ______  ______  ______        ______   |
-            | |      ||      ||      ||      |      |      |  |
-            | |      ||      ||      ||      |      |      |  |____
-            | |______||______||______||______|      |______|  |    \\___
-            |                                           |  ||  |        \\
-            |                 TRANSIT DB                |  ||  |         |
-            |  ======================================== |  ||  |         |
-            |___________________________________________|__||__|_________|
-                /---\\                                          /---\\
-               |  O  |                                        |  O  |
-                \\___/                                          \\___/
+                ______________________________________________
+                /                                              \\
+                /            UNIVERSITY OF MANITOBA              \\
+                |  ______  ______  ______  ______        ______   |
+                | |      ||      ||      ||      |      |      |  |
+                | |      ||      ||      ||      |      |      |  |____
+                | |______||______||______||______|      |______|  |    \\___
+                |                                           |  ||  |        \\
+                |                 TRANSIT DB                |  ||  |         |
+                |  ======================================== |  ||  |         |
+                |___________________________________________|__||__|_________|
+                    /---\\                                          /---\\
+                   |  O  |                                        |  O  |
+                    \\___/                                          \\___/
 
-                """ + RESET);
-
+                    """ + RESET);
 
         System.out.println("Welcome to TransitDB!");
         System.out.println("Explore Winnipeg's public transit network through interactive queries.");
@@ -87,40 +104,41 @@ public class ConsoleUI {
                 + "Tip: For the best experience, maximize your terminal window."
                 + RESET);
     }
-    
+
     // Main menu
     public static void printMainMenu() {
         System.out.println(CYAN + """
-               ┏┳┓       •   ┳┓┳┓
-                ┃ ┏┓┏┓┏┓┏┓╋  ┃┃┣┫
-                ┻ ┛ ┗┻┛┗┛┗┗  ┻┛┻┛
+                ┏┳┓       •   ┳┓┳┓
+                 ┃ ┏┓┏┓┏┓┏┓╋  ┃┃┣┫
+                 ┻ ┛ ┗┻┛┗┛┗┗  ┻┛┻┛
 
-                ==============================
+                 ==============================
 
-                ANALYTICAL QUERIES
+                 ANALYTICAL QUERIES
 
-                1. Daily Route Activity
-                2. Stop Frequency
-                3. Trip Accessibility
-                4. Ghost Stops
-                5. Fare Display
-                6. Busy Stops
-                7. Compare Routes (Chart)
+                 1. Daily Route Activity
+                 2. Stop Frequency
+                 3. Trip Accessibility
+                 4. Ghost Stops
+                 5. Fare Display
+                 6. Busy Stops
+                 7. Route Stop Similarity
+                 8. Route Map Comparison (Chart)
 
-                DATA EXPLORATION
+                 DATA EXPLORATION
 
-                8. Browse Tables
+                 9. Browse Tables
 
-                DATABASE MANAGEMENT
+                 DATABASE MANAGEMENT
 
-                9. Database Status
-                10. Clear Database
-                11. Repopulate Database
+                 10. Database Status
+                 11. Clear Database
+                 12. Repopulate Database
 
-                0. Exit
+                 0. Exit
 
-                ==============================
-                """ + RESET);
+                 ==============================
+                 """ + RESET);
     }
 
     // Goodbye message
@@ -138,5 +156,65 @@ public class ConsoleUI {
                     See you next time!
 
                 """ + RESET);
+    }
+
+    /**
+     * Displays query results in a formatted table containing
+     * column headings and rows.
+     *
+     * Adjusts column widths to fit within 120 characters and
+     * shortens long values to maintain proper alignment.
+     * Displays a warning for empty results and an error
+     * message if the query result is null.
+     *
+     * @param result the query result containing columns and rows
+     */
+    public static void printQuery(QueryResult result) {
+        if (result != null) {
+            if (result.isEmpty()) {
+                printWarning("No record found.");
+                return;
+            }
+            // Calculate column width based on the number of columns.
+            // Each column has a maximum width of 25 characters.
+            int width = Math.min(25, 120 / result.getColumnNames().size());
+            // Left-align the contents of each column.
+            String format = "%-" + width + "s";
+
+            // Print column headings
+            for (String column : result.getColumnNames()) {
+                // Shorten long column headings to maintain alignment.
+                if (column.length() > width - 1) {
+                    column = column.substring(0, width - 4) + "...";
+                }
+
+                System.out.printf(format, column);
+            }
+            System.out.println();
+
+            // Print separator
+            for (int i = 0; i < result.getColumnNames().size(); i++) {
+                System.out.print("-".repeat(width));
+            }
+            System.out.println();
+
+            // Print table rows
+            for (List<Object> row : result.getRows()) {
+                for (Object value : row) {
+                    // Convert each value to text and handle SQL NULL values.
+                    String text = (value == null) ? "NULL" : value.toString();
+
+                    // Shorten long values and leave space between columns.
+                    if (text.length() > width - 1) {
+                        text = text.substring(0, width - 4) + "...";
+                    }
+
+                    System.out.printf(format, text);
+                }
+                System.out.println();
+            }
+        } else {
+            printError("Unable to retrieve query results.");
+        }
     }
 }

@@ -1,6 +1,6 @@
 # TransitDB
 
-**COMP 3380 — Database Concepts and Usage**  
+**COMP 3380 - Databases: Concepts and Usage**  
 University of Manitoba | Fall 2026
 
 ## 1. Project Overview
@@ -23,8 +23,8 @@ The database has already been created and populated on the university server. Fo
 
 ### Prerequisites
 
-- A compatible Java Development Kit (JDK).
-- Make installed.
+- A compatible Java Development Kit.
+- (Make) installed.
 - Access to the University of Manitoba network.
 - The provided JDBC driver and authentication configuration.
 
@@ -48,7 +48,7 @@ make run
 
 This command automatically compiles the required Java files when necessary and launches the application.
 
-**Note:** You can also use `make clean` to remove compiled `.class` files.
+**Note:** You can also use `make clean` to Remove compiled `.class` files
 
 ### Using the Application
 
@@ -59,11 +59,26 @@ This command automatically compiles the required Java files when necessary and l
 5. Review the query results and return to the main menu.
 6. Select `0` to exit.
 
-**Available Functionalities:**
+### Available Functionalities
 
-[TODO: Add a short list of the final menu options and their descriptions after all queries are implemented.]
+| Option | Functionality        | Description                                                                                             |
+| ------ | -------------------- | ------------------------------------------------------------------------------------------------------- |
+| 1      | Daily Route Activity | Displays the number of scheduled trips for each route on a selected weekday.                            |
+| 2      | Stop Frequency       | Displays the number of distinct bus routes serving each stop.                                           |
+| 3      | Trip Accessibility   | Displays the number of trips grouped by wheelchair accessibility status.                                 |
+| 4      | Ghost Stops          | Identifies stops that are not visited by any scheduled trip.                                             |
+| 5      | Fare Display         | Displays fare information, payment methods, and transfer details for each route.                         |
+| 6      | Busy Stops           | Identifies stops served by every bus route in the database.                                              |
+| 7      | Route Stop Similarity | Compares two routes based on their distinct stops, shared stops, and overlap percentages.                  |
+| 8      | Route Map Comparison (Chart) | Plots multiple routes on a shared coordinate grid to compare their shapes.                               |
+| 9      | Browse Tables        | Allows users to browse all eight database tables using pagination.                                       |
+| 10     | Database Status      | Displays the number of records in each table and the total record count.                                 |
+| 11 | Clear Database | Removes all records from the database. |
+| 12 | Repopulate Database | Repopulates the database using the provided source files. |
+| 0      | Exit                 | Terminates the application. |
 
-**Note:** The database management options (the last two options in the menu) for clearing and repopulating records modify the database. Use them only when necessary.
+**Note:** Some analytical queries may return no records depending on
+the dataset. An empty result does not indicate a query failure.
 
 ## 3. How to Reproduce the Project
 
@@ -147,31 +162,35 @@ TransitDB is organized into separate components for user interaction, applicatio
 
 ### Main Java Files
 
-| File | Responsibility |
-|---|---|
-| `Main.java` | Application entry point, menu navigation, and input validation |
-| `ConsoleUI.java` | Console menus, ASCII art, coloured output, and user-facing messages |
-| `ConsoleLogic.java` | SQL queries, database operations, and application functionality |
-| `PopulateDatabase.java` | Reading source files and inserting records into the database |
+| File                    | Responsibility                                                                     |
+| ----------------------- | ---------------------------------------------------------------------------------- |
+| `Main.java`             | Application entry point, menu navigation, and input validation                     |
+| `ConsoleUI.java`        | Console menus, ASCII art, coloured output, and formatted query results             |
+| `ConsoleLogic.java`     | SQL queries, parameter binding, database operations, and application functionality |
+| `QueryResult.java`      | Stores column names and rows returned by database queries                          |
+| `PopulateDatabase.java` | Reading source files and inserting records into the database                       |
 
 ### Project Directories
 
-| Directory | Contents |
-|---|---|
-| `config/` | Database authentication configuration |
-| `data/` | Winnipeg Transit source data files |
-| `lib/` | Microsoft SQL Server JDBC drivers |
+| Directory    | Contents                                     |
+| ------------ | -------------------------------------------- |
+| `config/`    | Database authentication configuration        |
+| `data/`      | Winnipeg Transit source data files           |
+| `lib/`       | Microsoft SQL Server JDBC drivers            |
 | `makefiles/` | Additional Makefiles for database population |
-| `sql/` | Table-creation scripts and SQL queries |
+| `sql/`       | Table-creation scripts and SQL queries       |
 
 ### Application Architecture
 
-TransitDB separates user interaction, presentation, and database logic into three main components:
+The application follows a simple three-component structure:
 
-- `Main.java` → `ConsoleUI.java` (Presentation)
-- `Main.java` → `ConsoleLogic.java` → SQL Server (Database Operations)
+- **Main.java** receives and validates user input, manages menu navigation, and invokes the appropriate operations.
+- **ConsoleUI.java** provides reusable methods for displaying menus, messages, ASCII art, and coloured terminal output.
+- **ConsoleLogic.java** communicates with the SQL Server database through JDBC, executes analytical queries, and processes their results.
 
-Database population is handled independently by `PopulateDatabase.java`. Its functionality is also reused within `ConsoleLogic.java` for database repopulation, avoiding code duplication.
+Database population is handled by `PopulateDatabase.java`, which can be executed independently.
+
+Some functionality from `PopulateDatabase.java` is also reused within `ConsoleLogic.java` to avoid duplicating code, particularly for database repopulation.
 
 This separation keeps the application organized and makes its components easier to maintain.
 

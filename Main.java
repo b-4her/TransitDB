@@ -5,14 +5,22 @@
  * Handles the main menu loop, user input, input validation,
  * and navigation between database queries and management options.
  *
- * Author: Baher Alabbar
- * Date: November 10, 2026
+ * Author: Sagar Sagar & Baher Alabbar
+ * Date: November 30, 2026
  */
 
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
+    /**
+     * Starts the application and handles menu navigation until the user exits.
+     * Collects user input, calls the appropriate database operation,
+     * and displays the results through ConsoleUI.
+     *
+     * @param args command line arguments
+     */
     public static void main(String[] args) {
         Scanner scnr = new Scanner(System.in);
         ConsoleLogic logic = new ConsoleLogic();
@@ -22,15 +30,15 @@ public class Main {
         ConsoleUI.printPrompt("\nPress Enter to Start...");
         scnr.nextLine();
 
-        ConsoleUI.clearScreen();  // flush
+        ConsoleUI.clearScreen(); // flush
 
         boolean isRunning = true;
-        while(isRunning) {
+        while (isRunning) {
             ConsoleUI.clearScreen();
             ConsoleUI.printMainMenu();
-            
+
             // make sure the start and end are compatible with any added queries number.
-            int choice = getIntInput(scnr, "Enter your choice:", 0, 11);
+            int choice = getIntInput(scnr, "Enter your choice:", 0, 12);
             ConsoleUI.clearScreen();
 
             switch (choice) {
@@ -42,32 +50,101 @@ public class Main {
                 // Analytical Queries:
 
                 case 1: // Daily Route Activity
-                    ConsoleUI.printSuccess("Loading 'Daily Route Activity'...\n");
-                    // TODO : TAKE INPUT HERE FOR THE DAY, THEN PASS IT TO THE LOGIC (AVOID TAKING INPUT IN LOGIC)
+                    try {
+                        ConsoleUI.printSuccess("Loading 'Daily Route Activity'...\n");
+
+                        int day = getIntInput(scnr,
+                                "Enter day (1-7):", 1, 7);
+                        QueryResult myresult = logic.getDailyRouteActivity(day);
+                        
+                        System.out.println();
+                        displayResults(myresult);
+                    } catch (NullPointerException npe) {
+                        ConsoleUI.printError("Error: " + npe.getMessage());
+                    }
                     break;
                 case 2: // Stop Frequency
-                    ConsoleUI.printSuccess("Loading 'Stop Frequency'...\n");
-                    // TODO
+                    try {
+                        ConsoleUI.printSuccess("Loading 'Stop Frequency'...\n");
+                        ConsoleUI.printSuccess("This query shows the number of different bus routes");
+                        ConsoleUI.printSuccess("serving each bus stop.");
+                        QueryResult myresult = logic.getStopFrequency();
+                        
+                        System.out.println();
+                        displayResults(myresult);
+                        ConsoleUI.printWarning("\nNote: Only the top 30 stops by route count are displayed.\n");
+
+                    } catch (NullPointerException npe) {
+                        ConsoleUI.printError("Error: " + npe.getMessage());
+                    }
                     break;
                 case 3: // Trip Accessibility
-                    ConsoleUI.printSuccess("Loading 'Trip Accessibility'...\n");
-                    // TODO
+                    try {
+                        ConsoleUI.printSuccess("Loading 'Trip Accessibility'...\n");
+                        QueryResult myresult3 = logic.tripAccessibility();
+                        
+                        System.out.println();
+                        displayResults(myresult3);
+                    } catch (NullPointerException npe) {
+                        ConsoleUI.printError("Error: " + npe.getMessage());
+                    }
+
                     break;
                 case 4: // Ghost Stops
-                    ConsoleUI.printSuccess("Loading 'Ghost Stops'...\n");
-                    // TODO
+                    try {
+                        ConsoleUI.printSuccess("Loading 'Ghost Stops'...\n");
+                        QueryResult myresult4 = logic.ghostStops();
+                        
+                        System.out.println();
+                        displayResults(myresult4);
+                    } catch (NullPointerException npe) {
+                        ConsoleUI.printError("Error: " + npe.getMessage());
+                    }
+
                     break;
                 case 5: // Fare Display
-                    ConsoleUI.printSuccess("Loading 'Fare Display'...\n");
-                    // TODO
+                    try {
+                        ConsoleUI.printSuccess("Loading 'Fare Display'...\n");
+                        QueryResult myresult5 = logic.fareDisplay();
+                        
+                        System.out.println();
+                        displayResults(myresult5);
+                    } catch (NullPointerException npe) {
+                        ConsoleUI.printError("Error: " + npe.getMessage());
+                    }
+
                     break;
                 case 6: // Busy Stops
-                    ConsoleUI.printSuccess("Loading 'Busy Stops'...\n");
-                    // TODO
+                    try {
+                        ConsoleUI.printSuccess("Loading 'Busy Stops'...\n");
+                        QueryResult myresult6 = logic.busyStops();
+                        
+                        System.out.println();
+                        displayResults(myresult6);
+                    } catch (NullPointerException npe) {
+                        ConsoleUI.printError("Error: " + npe.getMessage());
+                    }
+
                     break;
 
-                case 7: // Compare Routes (Chart)
-                    ConsoleUI.printSuccess("Loading 'Compare Routes' (Chart)...\n\n");
+                case 7: // Route Stop Similarity
+                    ConsoleUI.printSuccess("Loading 'Route Stop Similarity'...\n");
+
+                    String route1 = getStringInput(scnr, "Enter first route ID: ").trim();
+                    String route2 = getStringInput(scnr, "Enter second route ID: ").trim();
+                    System.out.println();
+
+                    try {
+                        QueryResult myresult7 = logic.compareStopSimilarity(route1, route2);
+                        displayResults(myresult7);
+                    } catch (SQLException e) {
+                        ConsoleUI.printError(e.getMessage());
+                    }
+
+                    break;
+
+                case 8: // Compare Routes (Chart)
+                    ConsoleUI.printSuccess("Loading 'Route Map Comparison (Chart)'...\n\n");
 
                     // colours needed for printing the map in a pretty way.
                     final String CYAN = "\u001B[36m";
@@ -84,7 +161,7 @@ public class Main {
 
                         // print available routes in a pretty way
                         for (int i = 0; i < routes.size(); ++i) {
-                            System.err.print(
+                            System.out.print(
                                 String.format(
                                 "%-23s", i+1 + 
                                 ". " + CYAN + routes.get(i) + RESET));
@@ -97,11 +174,11 @@ public class Main {
                         System.out.println();
                         int choice1 = getIntInput(scnr, 
                             "Enter your choice for the first route:"
-                            , 1, routes.size()+1) - 1;
+                            , 1, routes.size()) - 1;
                         
                         int choice2 = getIntInput(scnr, 
                             "Enter your choice for the second route:"
-                            , 1, routes.size()+1) - 1;
+                            , 1, routes.size()) - 1;
 
                         ConsoleUI.printPrompt("\n======== ROUTE COMPARISON: ========\n\n");
 
@@ -116,7 +193,7 @@ public class Main {
                             // print map info:
                             System.out.print(CYAN + "█ Route " + routes.get(choice1) + RESET);
                             System.out.print(YELLOW + "  █ Route " + routes.get(choice2) + RESET);
-                            System.out.print(GREEN + "  █ Overlap " + routes.get(choice2) + RESET);
+                            System.out.print(GREEN + "  █ Overlap " + RESET);
                             System.out.println("\n");
 
                             // print map:
@@ -129,60 +206,69 @@ public class Main {
                         }
                     }
                     break;
-    
+
                 // Data Exploration:
 
-                case 8: // Browse Tables
-                    ConsoleUI.printSuccess("Loading 'Browse Tables'...");
-                    // TODO, not sure how this would work but it is a requirement for the project 
-                    // (to be able to browse all the tables), so you might want to first get a table choice
-                    // from the user that they want to see, then some general parameters or something and print the output as a 
-                    // pretty table... (PLEASE MAKE SURE YOU USE AN ORGANIZED TABLE STRUCTURE FOR THE OUTPUT,
-                    //  NOT JUST NORMAL PRINT STATEMENTS, ALSO CROP THE ROW SIZE TO INSURE IT FITS PROPERLY
-                    // ON THE SCREEN, you can also ask the user for the number of rows they want to see, so that you
-                    // don't show the whole output. -- you can also order by some column you choose for each table -- )
+                case 9: // Browse Tables
 
-                    // You can use printf in certain way to print proper table, you can make a function
-                    // that makes such tables to avoid duplicating the code and save time..?
+                    ConsoleUI.printSuccess("Loading 'Browse Tables'...\n");
 
-                    // see my db status logic func as an example for the table output ...
+                    System.out.println("""
+                            Please select the table you want to view:
+
+                            1. Route
+                            2. Trip
+                            3. Stop
+                            4. Schedule
+                            5. Fare
+                            6. StopVisit
+                            7. Shape
+                            8. CoordinatePoint
+                            """);
+
+                    int myint = getIntInput(scnr, "Enter table number:", 1, 8);
+
+                    int myint2 = getIntInput(scnr, "Which page would you like to view?", 1, 100000);
+
+                    int myint3 = getIntInput(scnr, "How many rows per page?", 1, 20);
+
+                    try {
+                        QueryResult myResult = logic.browseTable(myint, myint2, myint3);
+                        displayResults(myResult);
+
+                    } catch (SQLException sqe) {
+                        ConsoleUI.printError("Database error: " + sqe.getMessage());
+                    }
+
                     break;
 
+                // Database Management:
 
-
-                // Database Management: 
-
-                case 9: // Database Status
+                case 10: // Database Status
                     ConsoleUI.printSuccess("Retrieving Database Status...\n");
                     String status = logic.getDatabaseStatus();
                     ConsoleUI.printPrompt(status);
                     break;
-                case 10: // Clear Database
+                case 11: // Clear Database
                     ConsoleUI.printSuccess("Clearing Database...\n");
 
-                    // TODO: uncomment the lines below when ready to submit, to avoid any accidental clearing during testing! (((DO NOT TEST THIS METHOD! REPOPULATING TAKES ABOUT 40 MINTUES!!)))
-                    ConsoleUI.printWarning("Temporarily deactivated this functionality...");
-
-                    // boolean success = logic.clearDatabase();
-                    // if (success) {
-                    //     ConsoleUI.printSuccess("All records in the database cleared successfully.");
-                    // } else {
-                    //     ConsoleUI.printError("Failed to clear records from the database.");
-                    // }
+                    boolean clearSuccess = logic.clearDatabase();
+                    if (clearSuccess) {
+                    ConsoleUI.printSuccess("All records in the database cleared successfully.");
+                    } else {
+                    ConsoleUI.printError("Failed to clear records from the database.");
+                    }
 
                     break;
-                case 11: // Repopulate Database
+                case 12: // Repopulate Database
                     ConsoleUI.printSuccess("Repopulating Database...\n");
-                    
-                    // TODO: uncomment the lines below when ready to submit, to avoid any accidental repopulation during testing!
-                    ConsoleUI.printWarning("Temporarily deactivated this functionality...");
-                    
-                    // boolean success = logic.repopulateDatabase();
-                    // if (success) {
-                    //     ConsoleUI.printSuccess("Database repopulated successfully.");
-                    // } else {
-                    //     ConsoleUI.printError("Failed to repopulate the database.");
-                    // }
+
+                    boolean repopSuccess = logic.repopulateDatabase();
+                    if (repopSuccess) {
+                    ConsoleUI.printSuccess("Database repopulated successfully.");
+                    } else {
+                    ConsoleUI.printError("Failed to repopulate the database.");
+                    }
 
                     break;
             }
@@ -194,11 +280,28 @@ public class Main {
         }
     }
 
+    /**
+     * Displays a prompt and reads a line of text from the user.
+     *
+     * @param scnr   scanner used to read input
+     * @param prompt message displayed to the user
+     * @return the line entered by the user
+     */
     public static String getStringInput(Scanner scnr, String prompt) {
         ConsoleUI.printPrompt(prompt);
         return scnr.nextLine();
     }
 
+    /**
+     * Reads an integer within the specified inclusive range.
+     * Repeats the prompt if the input is not an integer or is outside the range.
+     *
+     * @param scnr   scanner used to read input
+     * @param prompt message displayed to the user
+     * @param start  minimum accepted value
+     * @param end    maximum accepted value
+     * @return the validated integer
+     */
     public static int getIntInput(Scanner scnr, String prompt, int start, int end) {
         int result = -1;
         boolean validInput = false;
@@ -218,4 +321,21 @@ public class Main {
         }
         return result;
     }
+
+    /**
+     * Displays query results or an appropriate message if the query failed
+     * or returned no records. Non-empty results are passed to ConsoleUI.
+     *
+     * @param result the query result to display, or null if the query failed
+     */
+    public static void displayResults(QueryResult result) {
+        if (result == null) {
+            ConsoleUI.printError("Unable to retrieve query results.");
+        } else if (result.isEmpty()) {
+            ConsoleUI.printWarning("No record found.");
+        } else {
+            ConsoleUI.printQuery(result);
+        }
+    }
+
 }
