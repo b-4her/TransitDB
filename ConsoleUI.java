@@ -217,4 +217,61 @@ public class ConsoleUI {
             printError("Unable to retrieve query results.");
         }
     }
+
+
+    // Map chart helpers:
+
+    /**
+     * Displays available routes in a numbered, four-column layout.
+     * @param routes the list of available route IDs
+     */
+    public static void printAvailableRoutes(List<String> routes) {
+        printPrompt("AVAILABLE ROUTES");
+        printPrompt("-----------------------\n\n");
+
+        for (int i = 0; i < routes.size(); ++i) {
+            System.out.print(String.format("%-23s",
+                (i + 1) + ". " + CYAN + routes.get(i) + RESET));
+
+            if ((i + 1) % 4 == 0) {
+                System.out.println();
+            }
+        }
+
+        System.out.println();
+    }
+
+
+    /**
+     * Displays the route comparison map with a coloured legend
+     * identifying both routes and their overlapping areas.
+     * @param map the generated route comparison grid
+     * @param route1 the first route ID
+     * @param route2 the second route ID
+     */
+    public static void printRouteMap(String[][] map, String route1, String route2) {
+        if (map == null) {
+            printError("""
+                Something went wrong! At least one of the
+                routes doesn't have any coordinates.\n
+                """);
+            return;
+        }
+
+        printPrompt("\n======== ROUTE COMPARISON: ========\n\n");
+
+        // Print map legend
+        System.out.print(CYAN + "█ Route " + route1 + RESET);
+        System.out.print(YELLOW + "  █ Route " + route2 + RESET);
+        System.out.print(GREEN + "  █ Overlap" + RESET);
+        System.out.println("\n");
+
+        // Print map
+        for (String[] row : map) {
+            for (String cell : row) {
+                System.out.print(cell);
+            }
+            System.out.println();
+        }
+    }
 }
