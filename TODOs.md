@@ -1,9 +1,0 @@
-- merge
-- remove comments from delete and reset funcs
-- make sure readme is complete, add explanation for the map and any other func...
-- remove any unnecessary files like handoff
-- test on aviary
-- add the screenshots for the starred queries...
-- send zip for everyone to check out before submission...
-
-(Make sure you wrote your part from the report...)
